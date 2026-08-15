@@ -1,0 +1,46 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 0,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Model ready",
+      "gridPos": {"h": 5, "w": 4, "x": 0, "y": 0},
+      "targets": [{"expr": "recommender_model_ready", "refId": "A"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "Request rate",
+      "gridPos": {"h": 8, "w": 10, "x": 4, "y": 0},
+      "targets": [{"expr": "sum(rate(recommender_http_requests_total[1m])) by (path, status)", "legendFormat": "{{path}} {{status}}", "refId": "A"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "Recommendation p95 latency",
+      "gridPos": {"h": 8, "w": 10, "x": 14, "y": 0},
+      "targets": [{"expr": "histogram_quantile(0.95, sum(rate(recommender_generation_duration_seconds_bucket[5m])) by (le, cache))", "legendFormat": "{{cache}}", "refId": "A"}]
+    },
+    {
+      "type": "piechart",
+      "title": "Cache hit / miss",
+      "gridPos": {"h": 8, "w": 8, "x": 0, "y": 8},
+      "targets": [{"expr": "sum(recommender_cache_events_total) by (result)", "legendFormat": "{{result}}", "refId": "A"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "Feedback events",
+      "gridPos": {"h": 8, "w": 16, "x": 8, "y": 8},
+      "targets": [{"expr": "sum(increase(recommender_feedback_events_total[5m])) by (event_type)", "legendFormat": "{{event_type}}", "refId": "A"}]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 41,
+  "tags": ["ml", "recommender", "fastapi"],
+  "templating": {"list": []},
+  "time": {"from": "now-15m", "to": "now"},
+  "title": "Hybrid Recommender API",
+  "uid": "hybrid-recommender",
+  "version": 1
+}
+
